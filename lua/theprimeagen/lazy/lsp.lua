@@ -1,5 +1,6 @@
 return {
     "neovim/nvim-lspconfig",
+        version="*",
     dependencies = {
         "williamboman/mason.nvim",
         "williamboman/mason-lspconfig.nvim",
@@ -25,9 +26,8 @@ return {
         require("fidget").setup({})
         require("mason").setup()
         require("mason-lspconfig").setup({
-            ensure_installed = {
-                "lua_ls",
-            },
+              ensure_installed = { 'ts_ls', 'eslint', 'lua_ls', 'tailwindcss', 'cssls', 'html', 'mdx_analyzer', 'sqlls', 'yamlls' },
+
             handlers = {
                 function(server_name) -- default handler (optional)
                     require("lspconfig")[server_name].setup {
