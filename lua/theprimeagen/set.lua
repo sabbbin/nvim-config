@@ -2,6 +2,7 @@ vim.opt.guicursor = ""
 
 vim.opt.nu = true
 vim.opt.relativenumber = true
+vim.opt.mouse = 'a'
 
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
@@ -29,6 +30,14 @@ vim.opt.isfname:append("@-@")
 vim.opt.updatetime = 50
 
 vim.opt.colorcolumn = "80"
+
+vim.opt.wrap = true
+vim.opt.linebreak = true   -- Break at word boundaries
+vim.opt.breakindent = true -- Keep indent on wrapped lines
+
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.signcolumn = 'yes'
 
 
 vim.opt.clipboard = "unnamedplus"

@@ -1,4 +1,3 @@
-
 local local_plugins = {
     {
         "harpoon",
@@ -20,4 +19,3 @@ local local_plugins = {
 }
 
 return local_plugins
-

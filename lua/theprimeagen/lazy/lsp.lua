@@ -25,15 +25,7 @@ return {
         require("fidget").setup({})
         require("mason").setup()
         require("mason-lspconfig").setup({
-            ensure_installed = {
-                "lua_ls",
-                "ts_ls",
-                "rubocop",
-                "ruby_lsp",
-                "volar",
-                "solargraph",
-
-            },
+            ensure_installed = { 'ts_ls', 'eslint', 'lua_ls', 'tailwindcss', 'pyright', 'cssls', 'html', 'mdx_analyzer', 'sqlls', 'yamlls', 'solargraph','nextls', 'ruff' },
             handlers = {
                 function(server_name) -- default handler (optional)
                     require("lspconfig")[server_name].setup {

@@ -37,7 +37,7 @@ return {
                 disable_background = true,
             })
 
-            vim.cmd("colorscheme rose-pine")
+            vim.cmd("colorscheme rose-pine-moon")
 
             ColorMyPencils()
         end
