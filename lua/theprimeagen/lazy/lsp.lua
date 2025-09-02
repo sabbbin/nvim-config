@@ -27,12 +27,15 @@ return {
         require("mason-lspconfig").setup({
             ensure_installed = {
                 "lua_ls",
-                "rust_analyzer",
-                "tsserver",
+                "ts_ls",
+                "rubocop",
+                "ruby_lsp",
+                "volar",
+                "solargraph",
+
             },
             handlers = {
                 function(server_name) -- default handler (optional)
-
                     require("lspconfig")[server_name].setup {
                         capabilities = capabilities
                     }
