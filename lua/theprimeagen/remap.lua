@@ -1,4 +1,3 @@
-
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
@@ -22,10 +21,10 @@ end)
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
 -- next greatest remap ever : asbjornHaland
-vim.keymap.set({"n", "v"}, "<leader>y", [["+y]])
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
 
-vim.keymap.set({"n", "v"}, "<leader>d", [["_d]])
+vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 
 -- This is going to get me cancelled
 vim.keymap.set("i", "<C-c>", "<Esc>")
@@ -55,3 +54,37 @@ vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")
 end)
 
+vim.keymap.set("n", "<leader>gp", function()
+    vim.cmd("Git pull")
+end, { desc = "Git pull" })
+
+
+vim.keymap.set("n", "gl", function()
+    vim.cmd("diffget //2")
+end, { desc = "Accept change from LEFT (ours)" })
+
+
+vim.keymap.set("n", "gr", function()
+    vim.cmd("diffget //3")
+end, { desc = "Accept change from RIGHT (theirs)" })
+
+
+-- Accept BOTH changes (ours + theirs)
+vim.keymap.set("n", "gb", function()
+    vim.cmd("diffget //2")
+    vim.cmd("diffget //3")
+end, { desc = "Accept BOTH changes" })
+
+
+vim.keymap.set("n", "<leader>gL", function()
+    vim.cmd("%diffget //2")
+end, { desc = "Accept ALL from LEFT (ours)" })
+
+-- Accept ALL changes from RIGHT (theirs)
+vim.keymap.set("n", "<leader>gR", function()
+    vim.cmd("%diffget //3")
+end, { desc = "Accept ALL from RIGHT (theirs)" })
+
+
+
+vim.keymap.set("n", "<leader>lc", ":CloakToggle<CR>", { desc = "Toggle Cloak" })
