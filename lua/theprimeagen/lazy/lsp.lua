@@ -25,12 +25,50 @@ return {
         require("fidget").setup({})
         require("mason").setup()
         require("mason-lspconfig").setup({
-            ensure_installed = { 'ts_ls', 'eslint', 'lua_ls', 'tailwindcss', 'pyright', 'cssls', 'html', 'mdx_analyzer', 'sqlls', 'yamlls', 'solargraph','nextls', 'ruff' },
+            ensure_installed = { 'ts_ls', 'eslint', 'lua_ls', 'tailwindcss', 'pyright',
+                'cssls', 'html', 'mdx_analyzer', 'sqlls', 'yamlls',
+                'ruff' },
+
             handlers = {
                 function(server_name) -- default handler (optional)
                     require("lspconfig")[server_name].setup {
                         capabilities = capabilities
                     }
+                end,
+                ["volar"] = function()
+                    local lspconfig = require("lspconfig")
+                    lspconfig.volar.setup({
+                        init_options = {
+                            vue = {
+                                hybridMode = false,
+
+                            },
+                        },
+                        capabilities = capabilities,
+                        filetypes = { "vue" }, -- 🔑 IMPORTANT
+                        settings = {
+                            typescript = {
+                                inlayHints = {
+                                    enumMemberValues = {
+                                        enabled = true,
+                                    },
+                                    functionLikeReturnTypes = {
+                                        enabled = true,
+                                    },
+                                    propertyDeclarationTypes = {
+                                        enabled = true,
+                                    },
+                                    parameterTypes = {
+                                        enabled = true,
+                                        suppressWhenArgumentMatchesName = true,
+                                    },
+                                    variableTypes = {
+                                        enabled = true,
+                                    },
+                                },
+                            },
+                        },
+                    })
                 end,
 
                 ["lua_ls"] = function()
@@ -41,7 +79,10 @@ return {
                             Lua = {
                                 diagnostics = {
                                     globals = { "vim", "it", "describe", "before_each", "after_each" },
-                                }
+                                },
+                                completion = {
+                                    callSnippet = "Replace",
+                                },
                             }
                         }
                     }

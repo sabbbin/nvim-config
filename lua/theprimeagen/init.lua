@@ -67,7 +67,21 @@ autocmd('LspAttach', {
                 print("No diagnostic found.")
             end
         end, { desc = "Copy diagnostic message", noremap = true, silent = true })
-        vim.keymap.set("n", "<leader>vca", function() vim.lsp.buf.code_action() end, opts)
+        vim.keymap.set("n", "<leader>vca", function()
+            vim.lsp.buf.code_action({
+                context = {
+                    only = { "quickfix", "source.fixAll" },
+                },
+            })
+        end, { desc = "Code action (fix)", silent = true })
+
+        vim.keymap.set("n", "<leader>vr", function()
+            vim.lsp.buf.code_action({
+                context = {
+                    only = { "refactor" },
+                },
+            })
+        end, { desc = "Refactor", silent = true })
         vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
         vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end, opts)
         vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
