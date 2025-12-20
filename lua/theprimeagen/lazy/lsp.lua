@@ -11,6 +11,9 @@ return {
         "L3MON4D3/LuaSnip",
         "saadparwaiz1/cmp_luasnip",
         "j-hui/fidget.nvim",
+        "mfussenegger/nvim-dap-python",
+        "HallerPatrick/py_lsp.nvim",
+        "mfussenegger/nvim-dap"
     },
 
     config = function()
@@ -27,7 +30,7 @@ return {
         require("mason-lspconfig").setup({
             ensure_installed = { 'ts_ls', 'eslint', 'lua_ls', 'tailwindcss', 'pyright',
                 'cssls', 'html', 'mdx_analyzer', 'sqlls', 'yamlls',
-                'ruff' },
+                'ruff', 'pylsp' },
 
             handlers = {
                 function(server_name) -- default handler (optional)
@@ -35,6 +38,32 @@ return {
                         capabilities = capabilities
                     }
                 end,
+                ["py_lsp"] = function()
+                    local lspconfig = require("lspconfig")
+                    lspconfig.py_lsp.setup({
+                        source_strategies = { "venv", "default", "system" },
+                        python_path = vim.fn.getcwd() .. "/.venv/bin/python", -- explicitly point to venv
+                        capabilities = capabilities,
+                        on_attach = on_attach,
+                        pylsp_plugins = {
+                            autopep8 = {
+                                enabled = true
+                            },
+                            pyls_mypy = {
+                                enabled = true
+                            },
+                            pyls_isort = {
+                                enabled = true
+                            },
+                            flake8 = {
+                                enabled = true,
+                                executable = ".venv/bin/flake8",
+                            },
+                        },
+
+                    })
+                end,
+
                 ["volar"] = function()
                     local lspconfig = require("lspconfig")
                     lspconfig.volar.setup({
@@ -65,6 +94,43 @@ return {
                                     variableTypes = {
                                         enabled = true,
                                     },
+                                },
+                            },
+                        },
+                    })
+                end,
+
+                ["ts_ls"] = function()
+                    lspconfig["ts_ls"].setup({
+                        init_options = {
+                            plugins = {
+                                {
+                                    name = "@vue/typescript-plugin",
+                                    location = vim.fn.stdpath 'data' ..
+                                    '/mason/packages/vue-language-server/node_modules/@vue/language-server',
+                                    languages = { "vue" },
+                                },
+                            },
+                        },
+                        filetypes = {
+                            "javascript",
+                            "typescript",
+                            "vue",
+                        },
+                        settings = {
+                            typescript = {
+                                tsserver = {
+                                    useSyntaxServer = false,
+                                },
+                                inlayHints = {
+                                    includeInlayParameterNameHints = 'all',
+                                    includeInlayParameterNameHintsWhenArgumentMatchesName = true,
+                                    includeInlayFunctionParameterTypeHints = true,
+                                    includeInlayVariableTypeHints = true,
+                                    includeInlayVariableTypeHintsWhenTypeMatchesName = true,
+                                    includeInlayPropertyDeclarationTypeHints = true,
+                                    includeInlayFunctionLikeReturnTypeHints = true,
+                                    includeInlayEnumMemberValueHints = true,
                                 },
                             },
                         },

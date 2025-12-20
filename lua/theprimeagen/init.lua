@@ -1,6 +1,5 @@
 require("theprimeagen.set")
 require("theprimeagen.remap")
-
 require("theprimeagen.lazy_init")
 
 -- DO.not
@@ -57,7 +56,7 @@ autocmd('LspAttach', {
         vim.keymap.set("n", "ds", function() vim.lsp.buf.document_symbol() end, opts)
         vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
         vim.keymap.set("n", "ws", function() vim.lsp.buf.workspace_symbol() end, opts)
-        vim.keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end, opts)
+        vim.keymap.set("n", "<leader>cd", function() vim.diagnostic.open_float() end, opts)
         vim.keymap.set("n", "<leader>vc", function()
             local diag = vim.diagnostic.get(0, { lnum = vim.fn.line('.') - 1 })
             if diag and diag[1] then
@@ -67,7 +66,7 @@ autocmd('LspAttach', {
                 print("No diagnostic found.")
             end
         end, { desc = "Copy diagnostic message", noremap = true, silent = true })
-        vim.keymap.set("n", "<leader>vca", function()
+        vim.keymap.set("n", "<leader>ca", function()
             vim.lsp.buf.code_action({
                 context = {
                     only = { "quickfix", "source.fixAll" },
@@ -75,7 +74,7 @@ autocmd('LspAttach', {
             })
         end, { desc = "Code action (fix)", silent = true })
 
-        vim.keymap.set("n", "<leader>vr", function()
+        vim.keymap.set("n", "<leader>crj", function()
             vim.lsp.buf.code_action({
                 context = {
                     only = { "refactor" },
@@ -95,6 +94,16 @@ autocmd('LspAttach', {
         vim.keymap.set("n", "]t", function() require("todo-comments").jump_next() end, { desc = "Next todo comment" })
         vim.keymap.set("n", "[t", function() require("todo-comments").jump_prev() end, { desc = "Prev todo comment" })
         vim.keymap.set("n", "<leader>st", "<cmd>TodoTelescope<cr>", { desc = "Search todos" })
+
+        vim.keymap.set("n", "<leader>rs", ":LspRestart<CR>",{
+            desc="Restart Lsp"
+        })
+
+        keymap.set("n", "<leader>rn", vim.lsp.buf.rename,{
+            desc="smart rename"
+        })
+
+
     end
 })
 
