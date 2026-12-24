@@ -17,7 +17,21 @@ return {
     config = function()
         require("conform").setup({
             formatters_by_ft = {
-            }
+                lua = { "stylua" },
+                python = { "ruff_format" },
+                javascript = { "prettierd", "prettier", stop_after_first = true },
+                typescript = { "prettierd", "prettier", stop_after_first = true },
+                javascriptreact = { "prettierd", "prettier", stop_after_first = true },
+                typescriptreact = { "prettierd", "prettier", stop_after_first = true },
+                vue = { "prettierd", "prettier", stop_after_first = true },
+                json = { "prettierd", "prettier", stop_after_first = true },
+                html = { "prettierd", "prettier", stop_after_first = true },
+                css = { "prettierd", "prettier", stop_after_first = true },
+                scss = { "prettierd", "prettier", stop_after_first = true },
+                yaml = { "prettierd", "prettier", stop_after_first = true },
+                markdown = { "prettierd", "prettier", stop_after_first = true },
+                ruby = { "rubocop" },
+            },
         })
         local cmp = require('cmp')
         local cmp_lsp = require("cmp_nvim_lsp")
@@ -35,7 +49,10 @@ return {
                 "rust_analyzer",
                 "gopls",
                 "vtsls",
+                "vue_ls",
                 "tailwindcss",
+                "pyright",
+                "ruff",
             },
             handlers = {
                 function(server_name) -- default handler (optional)
@@ -90,6 +107,12 @@ return {
                         }
                     }
                 end,
+                ["vue_ls"] = function()
+                    local lspconfig = require("lspconfig")
+                    lspconfig.vue_ls.setup({
+                        capabilities = capabilities,
+                    })
+                end,
                 ["tailwindcss"] = function()
                     local lspconfig = require("lspconfig")
                     lspconfig.tailwindcss.setup({
@@ -99,6 +122,34 @@ return {
                 end,
             }
         })
+
+        local vue_language_server_path = vim.fn.stdpath("data")
+            .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
+        vim.lsp.config("vtsls", {
+            capabilities = capabilities,
+            filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
+            settings = {
+                vtsls = {
+                    tsserver = {
+                        globalPlugins = {
+                            {
+                                name = "@vue/typescript-plugin",
+                                location = vue_language_server_path,
+                                languages = { "vue" },
+                                configNamespace = "typescript",
+                            },
+                        },
+                    },
+                },
+            },
+        })
+
+        vim.lsp.config("ruby_lsp", {
+            capabilities = capabilities,
+            cmd = { vim.fn.exepath("ruby-lsp") },
+            init_options = { formatter = "none" },
+        })
+        vim.lsp.enable("ruby_lsp")
 
         local cmp_select = { behavior = cmp.SelectBehavior.Select }
 

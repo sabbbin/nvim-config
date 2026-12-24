@@ -12,7 +12,11 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "=ap", "ma=ap'a")
-vim.keymap.set("n", "<leader>zig", "<cmd>LspRestart<cr>")
+vim.keymap.set("n", "<leader>zig", "<cmd>lsp restart<cr>")
+vim.keymap.set("n", "<leader>R", "<cmd>restart<cr>")
+vim.keymap.set({ "n", "v" }, "<leader>f", function()
+    require("conform").format({ async = true, lsp_format = "fallback" })
+end)
 
 vim.keymap.set("n", "<leader>vwm", function()
     require("vim-with-me").StartVimWithMe()
@@ -77,7 +81,23 @@ vim.keymap.set("n", "<leader>ca", function()
     require("cellular-automaton").start_animation("make_it_rain")
 end)
 
+vim.keymap.set("n", "<leader>cd", function()
+    local msg = table.concat(vim.tbl_map(function(d)
+        return d.message
+    end, vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 })), "\n")
+    if msg ~= "" then
+        vim.fn.setreg("+", msg)
+        vim.notify("Diagnostic copied")
+    end
+end)
+
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
+    if vim.bo.buftype ~= "" then
+        return
+    end
+    local file = vim.fn.expand("%:p")
+    if file ~= "" and vim.fn.filereadable(file) == 1 then
+        vim.cmd.source(vim.fn.fnameescape(file))
+    end
 end)
 

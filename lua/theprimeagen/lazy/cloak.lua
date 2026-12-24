@@ -1,6 +1,6 @@
 return {
     "laytan/cloak.nvim",
-    config = function() 
+    config = function()
         require("cloak").setup({
             enabled = true,
             cloak_character = "*",
@@ -22,5 +22,8 @@ return {
                 },
             },
         })
+
+        vim.keymap.set("n", "<leader>ct", "<cmd>CloakToggle<CR>", { desc = "Toggle cloak" })
+        vim.keymap.set("n", "<leader>cp", "<cmd>CloakPreviewLine<CR>", { desc = "Preview cloaked line" })
     end
 }

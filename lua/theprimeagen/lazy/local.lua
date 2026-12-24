@@ -1,62 +1,13 @@
 local local_plugins = {
-	--{
-	--    "cockpit",
-	--    dir = "~/personal/cockpit",
-	--    config = function()
-	--        require("cockpit")
-	--        vim.keymap.set("n", "<leader>ct", "<cmd>CockpitTest<CR>")
-	--        vim.keymap.set("n", "<leader>cr", "<cmd>CockpitRefresh<CR>")
-	--    end,
-	--},
-
-	-- {
-	-- 	"55",
-	-- 	dir = "~/personal/55",
-	-- 	config = function()
-	-- 		-- local _55 = require("55")
-	-- 		-- _55.setup({
-	-- 		-- 	name_map = {
-	-- 		-- 		un2 = "unnamed_game_1",
-	-- 		-- 	},
-	-- 		-- 	linear = {
-	-- 		-- 		projects = {
-	-- 		-- 			unnamed_game_1 = {
-	-- 		-- 				team = "Mordoria",
-	-- 		-- 				project = "Mordoria",
-	-- 		-- 			},
-	-- 		-- 		},
-	-- 		-- 	},
-	-- 		-- })
-	-- 		-- vim.keymap.set("n", "<leader>55", function()
-	-- 		-- 	_55.start()
-	-- 		-- end)
-	-- 		-- vim.keymap.set("n", "<leader>5t", function()
-	-- 		-- 	_55.toggle_diff_lines()
-	-- 		-- end)
-	-- 		-- vim.keymap.set("n", "<leader>5r", function()
-	-- 		-- 	_55.toggle_diff_lines()
-	-- 		-- 	_55.toggle_diff_lines()
-	-- 		-- end)
-	-- 		-- vim.keymap.set("n", "<leader>5s", function()
-	-- 		-- 	_55.refresh_server()
-	-- 		-- end)
-	-- 		-- vim.keymap.set("n", "<leader>5h", function()
-	-- 		-- 	_55.home()
-	-- 		-- end)
-	-- 		-- vim.keymap.set("n", "<leader>5i", function()
-	-- 		-- 	_55.inspect()
-	-- 		-- end)
-	-- 	end,
-	-- },
 	{
-		"99",
-		dir = "~/personal/99",
+		"ThePrimeagen/99",
 		config = function()
 			local _99 = require("99")
 			_99.setup({
 				provider = _99.Providers.CursorAgentProvider,
 				show_in_flight_requests = true,
 				md_files = {
+					"AGENT.md",
 					"AGENTS.md",
 				},
 				completion = {
@@ -93,14 +44,11 @@ local local_plugins = {
 			end)
 		end,
 	},
-	-- {
-	-- 	"the-stru",
-	-- 	dir = "~/personal/the-stru",
-	-- },
 
 	{
-		"harpoon",
-		dir = "~/personal/harpoon",
+		"ThePrimeagen/harpoon",
+		branch = "harpoon2",
+		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			local harpoon = require("harpoon")
 
@@ -128,6 +76,51 @@ local local_plugins = {
 			vim.keymap.set("n", "<M-4>", function()
 				harpoon:list():select(4)
 			end)
+		end,
+	},
+
+	{
+		dir = vim.fn.expand("~/personal/refactoring.nvim"),
+		dependencies = { "lewis6991/async.nvim" },
+		config = function()
+			local keymap = vim.keymap
+			local refactor = require("refactoring")
+			local debug = require("refactoring.debug")
+
+			keymap.set({ "n", "x" }, "<leader>re", function()
+				return refactor.extract_func()
+			end, { desc = "Extract Function", expr = true })
+			keymap.set({ "n", "x" }, "<leader>rE", function()
+				return refactor.extract_func_to_file()
+			end, { desc = "Extract Function To File", expr = true })
+			keymap.set({ "n", "x" }, "<leader>rv", function()
+				return refactor.extract_var()
+			end, { desc = "Extract Variable", expr = true })
+			keymap.set({ "n", "x" }, "<leader>ri", function()
+				return refactor.inline_var()
+			end, { desc = "Inline Variable", expr = true })
+			keymap.set({ "n", "x" }, "<leader>rI", function()
+				return refactor.inline_func()
+			end, { desc = "Inline Function", expr = true })
+			keymap.set({ "n", "x" }, "<leader>rs", function()
+				refactor.select_refactor()
+			end, { desc = "Select Refactor" })
+
+			keymap.set("n", "<leader>rpv", function()
+				return debug.print_var { output_location = "below" } .. "iw"
+			end, { desc = "Debug Print Var Below", expr = true })
+			keymap.set("x", "<leader>rpv", function()
+				return debug.print_var { output_location = "below" }
+			end, { desc = "Debug Print Var Below", expr = true })
+			keymap.set({ "n", "x" }, "<leader>rpe", function()
+				return debug.print_exp { output_location = "below" }
+			end, { desc = "Debug Print Expression", expr = true })
+			keymap.set("n", "<leader>rpl", function()
+				return debug.print_loc { output_location = "below" }
+			end, { desc = "Debug Print Location", expr = true })
+			keymap.set("x", "<leader>rpc", function()
+				return debug.cleanup { restore_view = true }
+			end, { desc = "Debug Print Cleanup", expr = true })
 		end,
 	},
 }

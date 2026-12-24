@@ -15,12 +15,26 @@ return {
 				odin = { "odinfmt" },
 				javascript = { "prettier" },
 				typescript = { "prettier" },
+				javascriptreact = { "prettier" },
+				typescriptreact = { "prettier" },
+				vue = { "prettier" },
+				html = { "prettier" },
+				css = { "prettier" },
+				scss = { "prettier" },
 				json = { "prettier" },
+				yaml = { "prettier" },
+				markdown = { "prettier" },
+				ruby = { "rubocop" },
+				eruby = { "erb_format" },
 				elixir = { "mix" },
 			},
 			formatters = {
 				["clang-format"] = {
 					prepend_args = { "-style=file", "-fallback-style=LLVM" },
+				},
+				rubocop = {
+					command = "bundle",
+					prepend_args = { "exec", "rubocop" },
 				},
 			},
 		})
