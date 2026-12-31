@@ -13,14 +13,6 @@ return {
     },
 
     {
-        "folke/tokyonight.nvim",
-        lazy = false,
-        opts = {},
-        config = function()
-            ColorMyPencils()
-        end
-    },
-    {
         "ellisonleao/gruvbox.nvim",
         name = "gruvbox",
         config = function()
@@ -52,6 +44,8 @@ return {
     },
     {
         "folke/tokyonight.nvim",
+        lazy = false,
+        opts = {},
         config = function()
             require("tokyonight").setup({
                 -- your configuration comes here
@@ -69,6 +63,7 @@ return {
                     floats = "dark", -- style for floating windows
                 },
             })
+            ColorMyPencils()
         end
     },
 
