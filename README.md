@@ -1,15 +1,23 @@
 ### New machine setup
 
-Requires: `git`, `neovim`, `tmux`, `ripgrep`, `fzf`, `curl`, `wl-copy` (Wayland) or `xclip` (X11).
+Needs `git` and an internet connection. Made for and tested on Arch Linux (x86_64);
+there is also best-effort support for Debian/Ubuntu and Fedora.
 
 ```sh
-git clone https://github.com/sabbbin/nvim-config.git ~/.config/nvim
+git clone -b feat/sabin https://github.com/sabbbin/nvim-config.git ~/.config/nvim
 ~/.config/nvim/bootstrap.sh
 ```
 
-`bootstrap.sh` links the tmux config/scripts from `tmux/` into `$HOME`, clones the
-personal repos used by the config into `~/personal` (if missing), and installs the
-Neovim plugins. Existing target files are overwritten by symlinks.
+`bootstrap.sh` installs the programs (asks for your sudo password), links the
+Neovim, tmux, zsh and starship configs, and installs the Neovim plugins at the
+versions in `lazy-lock.json`. Existing files are kept as `<file>.bak-<date>`.
+Use `--no-packages` to skip installing programs. It is safe to run again.
+
+To update later: `git -C ~/.config/nvim pull && ~/.config/nvim/bootstrap.sh`
+
+Machine-only settings and secrets go in `~/.zshrc.local`, which is not in git.
+
+New to this setup? Read [shortcut.md](shortcut.md).
 
 ### ThePrimeagen's init.lua
 Prerequisite: install [ripgrep](https://github.com/BurntSushi/ripgrep).

@@ -17,6 +17,19 @@ return {
 				"json",
 				"gitignore",
 				"go",
+				"ruby",
+				"embedded_template",
+				"python",
+				"htmldjango",
+				"bash",
+				"yaml",
+				"toml",
+				"markdown",
+				"markdown_inline",
+				"scss",
+				"sql",
+				"dockerfile",
+				"vue",
 			}
 
 			local group = vim.api.nvim_create_augroup("ThePrimeagenTreesitter", { clear = true })
@@ -47,14 +60,17 @@ return {
 		config = function()
 			require("nvim-treesitter-textobjects").setup({
 				select = {
-					enable = true,
 					lookahead = true,
-					keymaps = {
-						["af"] = "@function.outer",
-						["if"] = "@function.inner",
-					},
 				},
 			})
+
+			local function map_textobject(lhs, query)
+				vim.keymap.set({ "x", "o" }, lhs, function()
+					require("nvim-treesitter-textobjects.select").select_textobject(query, "textobjects")
+				end, { desc = "Select " .. query })
+			end
+			map_textobject("af", "@function.outer")
+			map_textobject("if", "@function.inner")
 		end,
 	},
 }

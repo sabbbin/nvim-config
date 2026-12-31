@@ -37,7 +37,7 @@ return {
         lazy = false,
         config = function()
             local dap = require("dap")
-            dap.set_log_level("DEBUG")
+            dap.set_log_level("INFO")
 
             vim.keymap.set("n", "<F8>", dap.continue, { desc = "Debug: Continue" })
             vim.keymap.set("n", "<F10>", dap.step_over, { desc = "Debug: Step Over" })
@@ -149,14 +149,105 @@ return {
             "neovim/nvim-lspconfig",
         },
         config = function()
-            require("mason-nvim-dap").setup({
+            local dap = require("dap")
+            local mason_dap = require("mason-nvim-dap")
+
+            local function python_path()
+                local venv = vim.env.VIRTUAL_ENV or vim.env.CONDA_PREFIX
+                if venv then
+                    return (vim.fn.has("win32") == 1 and venv .. "/Scripts/python") or venv .. "/bin/python"
+                end
+                local local_venv = vim.fn.getcwd() .. "/.venv/bin/python"
+                if vim.fn.executable(local_venv) == 1 then
+                    return local_venv
+                end
+                return nil
+            end
+
+            mason_dap.setup({
+                -- Source identifiers; mason-nvim-dap resolves these to Mason packages:
+                -- python -> debugpy, js -> js-debug-adapter.
                 ensure_installed = {
+                    "python",
+                    "js",
                     "delve",
                 },
-                automatic_installation = true,
+                automatic_installation = false,
                 handlers = {
                     function(config)
-                        require("mason-nvim-dap").default_setup(config)
+                        mason_dap.default_setup(config)
+                    end,
+                    python = function(config)
+                        table.insert(config.configurations or {}, {
+                            type = "python",
+                            request = "launch",
+                            name = "Python: Django",
+                            program = "${workspaceFolder}/manage.py",
+                            args = { "runserver", "--noreload" },
+                            django = true,
+                            justMyCode = true,
+                            console = "integratedTerminal",
+                            pythonPath = python_path(),
+                        })
+                        table.insert(config.configurations or {}, {
+                            type = "python",
+                            request = "launch",
+                            name = "Python: Pytest file",
+                            module = "pytest",
+                            args = { "${file}" },
+                            console = "integratedTerminal",
+                            pythonPath = python_path(),
+                        })
+                        mason_dap.default_setup(config)
+                    end,
+                    js = function(config)
+                        -- mason-nvim-dap has no built-in adapter/config for js-debug-adapter.
+                        local server_script = vim.fn.stdpath("data")
+                            .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js"
+                        local adapter = {
+                            type = "server",
+                            host = "localhost",
+                            port = "${port}",
+                            executable = {
+                                command = "node",
+                                args = { server_script, "${port}" },
+                            },
+                        }
+                        dap.adapters["pwa-node"] = adapter
+                        dap.adapters["pwa-chrome"] = adapter
+
+                        local js_configs = {
+                            {
+                                type = "pwa-node",
+                                request = "launch",
+                                name = "Node: Launch current file",
+                                program = "${file}",
+                                cwd = "${workspaceFolder}",
+                                sourceMaps = true,
+                                console = "integratedTerminal",
+                                skipFiles = { "<node_internals>/**" },
+                            },
+                            {
+                                type = "pwa-node",
+                                request = "attach",
+                                name = "Node: Attach to process",
+                                processId = require("dap.utils").pick_process,
+                                sourceMaps = true,
+                                skipFiles = { "<node_internals>/**" },
+                            },
+                            {
+                                type = "pwa-chrome",
+                                request = "launch",
+                                name = "Browser: Next/React/Vue (localhost:3000)",
+                                url = "http://localhost:3000",
+                                webRoot = "${workspaceFolder}",
+                                sourceMaps = true,
+                                skipFiles = { "<node_internals>/**" },
+                            },
+                        }
+                        for _, ft in ipairs({ "javascript", "typescript", "javascriptreact", "typescriptreact", "vue" }) do
+                            dap.configurations[ft] = vim.list_extend(dap.configurations[ft] or {}, js_configs)
+                        end
                     end,
                     delve = function(config)
                         table.insert(config.configurations, 1, {

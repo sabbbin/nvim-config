@@ -71,10 +71,6 @@ vim.keymap.set(
     "oif err != nil {<CR>}<Esc>O.logger.Error(\"error\", \"error\", err)<Esc>F.;i"
 )
 
-vim.keymap.set("n", "<leader>ca", function()
-    require("cellular-automaton").start_animation("make_it_rain")
-end)
-
 vim.keymap.set("n", "<leader>cd", function()
     local msg = table.concat(vim.tbl_map(function(d)
         return d.message

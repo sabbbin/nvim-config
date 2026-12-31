@@ -26,6 +26,12 @@ vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
-vim.opt.updatetime = 50
+vim.opt.updatetime = 200
 
-vim.opt.colorcolumn = "80"
+vim.opt.colorcolumn = "0"
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "lua", "ruby", "go", "python", "javascript", "typescript", "javascriptreact", "typescriptreact", "c", "cpp" },
+    callback = function()
+        vim.opt_local.colorcolumn = "80"
+    end,
+})

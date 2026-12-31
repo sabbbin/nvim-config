@@ -33,30 +33,51 @@ autocmd('TextYankPost', {
     group = yank_group,
     pattern = '*',
     callback = function()
-        vim.highlight.on_yank({
+        (vim.hl.hl_op or vim.hl.on_yank)({
             higroup = 'IncSearch',
             timeout = 40,
         })
     end,
 })
 
-autocmd({"BufWritePre"}, {
+autocmd("BufWritePre", {
     group = ThePrimeagenGroup,
-    pattern = "*",
-    command = [[%s/\s\+$//e]],
+    callback = function()
+        if vim.bo.buftype ~= "" or not vim.bo.modifiable or vim.bo.filetype == "markdown" then
+            return
+        end
+        local pos = vim.fn.getpos(".")
+        vim.cmd([[keeppatterns %s/\s\+$//e]])
+        vim.fn.setpos(".", pos)
+    end,
 })
 
+-- Keep the transparent background from ColorMyPencils() whenever a colorscheme is (re)applied.
+autocmd('ColorScheme', {
+    group = ThePrimeagenGroup,
+    callback = function()
+        vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+        vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+    end,
+})
+
+local active_scheme = "rose-pine-moon"
 autocmd('BufEnter', {
     group = ThePrimeagenGroup,
     callback = function()
-        if vim.bo.filetype == "zig" then
-            pcall(vim.cmd.colorscheme, "tokyonight-night")
-        else
-            pcall(vim.cmd.colorscheme, "rose-pine-moon")
+        local scheme = vim.bo.filetype == "zig" and "tokyonight-night" or "rose-pine-moon"
+        if scheme ~= active_scheme then
+            active_scheme = scheme
+            pcall(vim.cmd.colorscheme, scheme)
         end
     end
 })
+pcall(vim.cmd.colorscheme, active_scheme)
 
+
+local function show_diagnostic(_, bufnr)
+    vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor" })
+end
 
 autocmd('LspAttach', {
     group = ThePrimeagenGroup,
@@ -70,8 +91,8 @@ autocmd('LspAttach', {
         vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
         vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end, opts)
         vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
-        vim.keymap.set("n", "[d", function() vim.diagnostic.goto_next() end, opts)
-        vim.keymap.set("n", "]d", function() vim.diagnostic.goto_prev() end, opts)
+        vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, on_jump = show_diagnostic }) end, opts)
+        vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, on_jump = show_diagnostic }) end, opts)
     end
 })
 
