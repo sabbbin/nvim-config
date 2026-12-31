@@ -35,6 +35,20 @@ return {
             builtin.grep_string({ search = vim.fn.input("Grep > ") })
         end)
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
+
+        vim.keymap.set('n', '<leader>pg', builtin.live_grep, { desc = "Find: text, as you type" })
+        vim.keymap.set('n', '<leader>pb', function()
+            builtin.buffers({ sort_mru = true, ignore_current_buffer = true })
+        end, { desc = "Find: open files" })
+        vim.keymap.set('n', '<leader>po', function()
+            builtin.oldfiles({ cwd_only = true })
+        end, { desc = "Find: recent files in this project" })
+        vim.keymap.set('n', '<leader>pc', builtin.git_status, { desc = "Find: changed files (git)" })
+        vim.keymap.set('n', '<leader>pB', builtin.git_branches, { desc = "Find: git branches" })
+        vim.keymap.set('n', '<leader>pm', builtin.lsp_document_symbols, { desc = "Find: functions in this file" })
+        vim.keymap.set('n', '<leader>pd', builtin.diagnostics, { desc = "Find: errors" })
+        vim.keymap.set('n', '<leader>pk', builtin.keymaps, { desc = "Find: shortcuts" })
+        vim.keymap.set('n', '<leader>pr', builtin.resume, { desc = "Find: reopen last search" })
     end
 }
 

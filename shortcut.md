@@ -11,6 +11,7 @@ How to read the keys:
 | Where | Keys | What it does |
 |---|---|---|
 | Neovim | `<leader>pf` | Find a file |
+| Neovim | `<leader>pg` | Find text in the project |
 | Neovim | `gd` | Go to where something is defined |
 | Neovim | `]d` | Jump to the next error |
 | Neovim | `<leader>hp` | See what you changed here |
@@ -70,14 +71,42 @@ Completion menu, while typing: `Ctrl-n` / `Ctrl-p` to move, `Ctrl-y` to accept,
 `Ctrl-Space` to open it. Snippets appear in the same menu. `Ctrl-s` then `;`
 jumps to the next blank in a snippet, and `Ctrl-s` then `,` goes back.
 
-### Find files
+### Fuzzy find (Telescope)
+
+*Fuzzy* means you type only some of the letters: `usrctl` finds `user_controller.rb`.
+
+| Keys | What it finds |
+|---|---|
+| `<leader>pf` | Any file |
+| `Ctrl-p` | Files tracked by git |
+| `<leader>pg` | Text in the project, as you type |
+| `<leader>pws` | The word under the cursor |
+| `<leader>ps` | Text: type it, press Enter, then filter the results |
+| `<leader>pb` | Files you have open |
+| `<leader>po` | Files you opened recently in this project |
+| `<leader>pm` | Functions and types in this file |
+| `<leader>pd` | Errors |
+| `<leader>pc` | Files changed in git |
+| `<leader>pB` | Git branches (Enter switches to it) |
+| `<leader>pk` | Every shortcut, when you forget one |
+| `<leader>vh` | Neovim help |
+| `<leader>pr` | Your last search again |
+
+While the search window is open:
 
 | Keys | What it does |
 |---|---|
-| `<leader>pf` | Find any file |
-| `Ctrl-p` | Find a file tracked by git |
-| `<leader>ps` | Search text in the project |
-| `<leader>pws` | Search the word under the cursor |
+| `Ctrl-n` / `Ctrl-p` | Next / previous result |
+| `Enter` | Open it |
+| `Ctrl-v` / `Ctrl-x` | Open it in a split, side by side / top and bottom |
+| `Ctrl-u` / `Ctrl-d` | Scroll the preview |
+| `Ctrl-q` | Send all results to a list; `Ctrl-k` / `Ctrl-j` step through it |
+| `Esc` `Esc` | Close |
+
+### Jump between files
+
+| Keys | What it does |
+|---|---|
 | `<leader>E` | File explorer |
 | `<leader>a` | Pin the file (Harpoon) |
 | `Ctrl-e` | List pinned files |
@@ -133,6 +162,29 @@ The session name at the bottom left turns red while tmux waits for the key after
 | `cat file` | Show a file with colors |
 | `lg` | Open lazygit |
 | `..` / `...` | Go up one / two folders |
+
+### Fuzzy find in the shell (fzf)
+
+Type `**` and press Tab to pick from a list:
+
+| Type | What you pick |
+|---|---|
+| `nvim **` then Tab | A file to open |
+| `cd **` then Tab | A folder to enter |
+| `kill -9 **` then Tab | A running program to stop |
+| `ssh **` then Tab | A server from your SSH config |
+
+Narrow the list in any fzf window, including `Ctrl-r` and `Ctrl-t`:
+
+| Type | Matches |
+|---|---|
+| `user test` | Has both, in any order |
+| `'user` | Has exactly `user` |
+| `^src` | Starts with `src` |
+| `.go$` | Ends with `.go` |
+| `!test` | Does not have `test` |
+
+### Good to know
 
 Commands turn green when they exist and red when mistyped.
 A command that starts with a space is not saved in history.
