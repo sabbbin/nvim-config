@@ -170,7 +170,8 @@ return {
                 ensure_installed = {
                     "python",
                     "js",
-                    "delve",
+                    -- Mason builds delve with Go, so skip it on machines without Go
+                    vim.fn.executable("go") == 1 and "delve" or nil,
                 },
                 automatic_installation = false,
                 handlers = {

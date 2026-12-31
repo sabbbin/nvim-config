@@ -63,19 +63,24 @@ return {
         vim.g.zig_fmt_parse_errors = 0
         vim.g.zig_fmt_autosave = 0
 
+        local servers = {
+            "lua_ls",
+            "ruby_lsp",
+            "rust_analyzer",
+            "vtsls",
+            "vue_ls",
+            "tailwindcss",
+            "pyright",
+            "ruff",
+            "eslint",
+        }
+        -- Mason builds gopls with Go, so skip it on machines without Go
+        if vim.fn.executable("go") == 1 then
+            table.insert(servers, "gopls")
+        end
+
         require("mason-lspconfig").setup({
-            ensure_installed = {
-                "lua_ls",
-                "ruby_lsp",
-                "rust_analyzer",
-                "gopls",
-                "vtsls",
-                "vue_ls",
-                "tailwindcss",
-                "pyright",
-                "ruff",
-                "eslint",
-            },
+            ensure_installed = servers,
             automatic_enable = {
                 -- conform.nvim already runs stylua; no need for it as an LSP too
                 exclude = { "stylua" },
