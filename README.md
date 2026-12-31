@@ -1,3 +1,16 @@
+### New machine setup
+
+Requires: `git`, `neovim`, `tmux`, `ripgrep`, `fzf`, `curl`, `wl-copy` (Wayland) or `xclip` (X11).
+
+```sh
+git clone https://github.com/sabbbin/nvim-config.git ~/.config/nvim
+~/.config/nvim/bootstrap.sh
+```
+
+`bootstrap.sh` links the tmux config/scripts from `tmux/` into `$HOME`, clones the
+personal repos used by the config into `~/personal` (if missing), and installs the
+Neovim plugins. Existing target files are overwritten by symlinks.
+
 ### ThePrimeagen's init.lua
 Prerequisite: install [ripgrep](https://github.com/BurntSushi/ripgrep).
 

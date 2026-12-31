@@ -11,9 +11,14 @@ local local_plugins = {
 					"AGENTS.md",
 				},
 				completion = {
-					custom_rules = {
-						"~/personal/skills/skills/",
-					},
+					custom_rules = (function()
+						local rules = {}
+						local dir = vim.fn.expand("~/personal/skills/skills/")
+						if vim.fn.isdirectory(dir) == 1 then
+							table.insert(rules, dir)
+						end
+						return rules
+					end)(),
 					source = "cmp",
 				},
 				model = "cursor-grok-4.6-xhigh-fast",
@@ -79,8 +84,12 @@ local local_plugins = {
 		end,
 	},
 
-	{
-		dir = vim.fn.expand("~/personal/refactoring.nvim"),
+}
+
+local refactoring_dir = vim.fn.expand("~/personal/refactoring.nvim")
+if vim.fn.isdirectory(refactoring_dir) == 1 then
+	table.insert(local_plugins, {
+		dir = refactoring_dir,
 		dependencies = { "lewis6991/async.nvim" },
 		config = function()
 			local keymap = vim.keymap
@@ -122,7 +131,7 @@ local local_plugins = {
 				return debug.cleanup { restore_view = true }
 			end, { desc = "Debug Print Cleanup", expr = true })
 		end,
-	},
-}
+	})
+end
 
 return local_plugins
