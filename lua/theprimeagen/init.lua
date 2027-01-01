@@ -33,7 +33,7 @@ autocmd('TextYankPost', {
     group = yank_group,
     pattern = '*',
     callback = function()
-        (vim.hl.hl_op or vim.hl.on_yank)({
+        vim.hl.hl_op({
             higroup = 'IncSearch',
             timeout = 40,
         })
@@ -82,7 +82,7 @@ end
 autocmd('LspAttach', {
     group = ThePrimeagenGroup,
     callback = function(e)
-        local opts = { buffer = e.buf }
+        local opts = { buf = e.buf }
         vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
         vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
         vim.keymap.set("n", "<leader>vws", function() vim.lsp.buf.workspace_symbol() end, opts)

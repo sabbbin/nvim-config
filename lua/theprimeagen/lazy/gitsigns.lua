@@ -5,7 +5,7 @@ return {
             local gs = require("gitsigns")
 
             local function map(mode, lhs, rhs, desc)
-                vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = "Git: " .. desc })
+                vim.keymap.set(mode, lhs, rhs, { buf = bufnr, desc = "Git: " .. desc })
             end
 
             -- In diff mode keep Vim's built-in ]c / [c

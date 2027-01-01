@@ -78,7 +78,7 @@ return {
 			callback = function(args)
 				vim.keymap.set("n", "<CR>", function()
 					mf.go_in({ close_on_file = true })
-				end, { buffer = args.data.buf_id, desc = "Open and close explorer" })
+				end, { buf = args.data.buf_id, desc = "Open and close explorer" })
 
 				vim.keymap.set("n", "<C-q>", function()
 					local entry = mf.get_fs_entry()
@@ -99,7 +99,7 @@ return {
 					})
 					mf.close()
 					vim.cmd("copen")
-				end, { buffer = args.data.buf_id, desc = "Nested files to quickfix" })
+				end, { buf = args.data.buf_id, desc = "Nested files to quickfix" })
 			end,
 		})
 	end,
