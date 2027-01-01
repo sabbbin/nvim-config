@@ -32,7 +32,13 @@ return {
         })
 
 
-        vim.keymap.set("n", "gu", "<cmd>diffget //2<CR>")
-        vim.keymap.set("n", "gh", "<cmd>diffget //3<CR>")
+        -- Only while resolving a merge, so gu (lowercase) works everywhere else
+        local function merge_key(lhs, side)
+            vim.keymap.set("n", lhs, function()
+                return vim.wo.diff and "<cmd>diffget " .. side .. "<CR>" or lhs
+            end, { expr = true, desc = "Merge: take " .. side })
+        end
+        merge_key("gu", "//2")
+        merge_key("gh", "//3")
     end
 }

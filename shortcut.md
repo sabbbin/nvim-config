@@ -32,6 +32,7 @@ A *hunk* is one block of changed lines.
 | `<leader>hs` | Stage or unstage the hunk (or the selected lines) |
 | `<leader>hr` | Undo the hunk (or the selected lines) |
 | `<leader>hb` | Who last changed this line |
+| `:Git blame` | Who changed each line of the file (`gq` closes it) |
 | `<leader>hd` | Diff the whole file |
 | `<leader>gs` | Git status window (fugitive) |
 
@@ -107,10 +108,32 @@ While the search window is open:
 
 | Keys | What it does |
 |---|---|
-| `<leader>E` | File explorer |
+| `<leader>E` | File explorer (see below) |
 | `<leader>a` | Pin the file (Harpoon) |
 | `Ctrl-e` | List pinned files |
 | `Alt-1` to `Alt-4` | Open pinned file 1 to 4 |
+
+### File explorer (mini.files)
+
+`<leader>E` opens and closes it. The file under the cursor is previewed beside the list.
+
+| Keys | What it does |
+|---|---|
+| `Enter` | Open the file and close the explorer, or enter the folder |
+| `l` / `h` | Open / go back a folder |
+| `q` | Close |
+| `g?` | Show all keys |
+| `Ctrl-q` | Put all files in the folder into a list |
+
+Edit the list like normal text, then press `=` and confirm:
+
+| To | Do this, then `=` |
+|---|---|
+| Add a file | `o`, then type `name.rb` |
+| Add a folder | `o`, then type `name/` |
+| Rename | Change the name |
+| Delete | `dd` (goes to `~/.local/share/nvim/mini.files/trash`) |
+| Copy or move | `yy` or `dd`, go to the other folder, `p` |
 
 ### Debug and test
 

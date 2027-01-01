@@ -36,10 +36,17 @@ return {
 				["clang-format"] = {
 					prepend_args = { "-style=file", "-fallback-style=LLVM" },
 				},
-				rubocop = {
-					command = "bundle",
-					prepend_args = { "exec", "rubocop" },
-				},
+				rubocop = function(bufnr)
+					-- Use the project's own rubocop when its Gemfile.lock has one
+					local lock = vim.fs.find("Gemfile.lock", {
+						upward = true,
+						path = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)),
+					})[1]
+					if lock and table.concat(vim.fn.readfile(lock), "\n"):find("\n    rubocop %(") then
+						return { command = "bundle", prepend_args = { "exec", "rubocop" } }
+					end
+					return {}
+				end,
 			},
 		})
 	end,

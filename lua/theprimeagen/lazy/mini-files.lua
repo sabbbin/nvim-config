@@ -1,6 +1,7 @@
 return {
 	"echasnovski/mini.files",
 	version = false,
+	dependencies = { "echasnovski/mini.icons" },
 	keys = {
 		{
 			"<leader>E",
@@ -15,10 +16,29 @@ return {
 			desc = "Explorer (mini.files)",
 		},
 	},
-	opts = {},
+	opts = {
+		options = {
+			-- Deleted files go to ~/.local/share/nvim/mini.files/trash
+			permanent_delete = false,
+		},
+		windows = {
+			preview = true,
+			width_focus = 30,
+			width_preview = 60,
+		},
+	},
 	config = function(_, opts)
 		local mf = require("mini.files")
 		mf.setup(opts)
+
+		-- Folders that are never useful in the quickfix list
+		local skip = {
+			[".git"] = true,
+			[".next"] = true,
+			[".venv"] = true,
+			["__pycache__"] = true,
+			["node_modules"] = true,
+		}
 
 		local function collect_files(path, out)
 			local uv = vim.uv
@@ -44,7 +64,9 @@ return {
 				end
 				local child = path .. "/" .. name
 				if t == "directory" then
-					collect_files(child, out)
+					if not skip[name] then
+						collect_files(child, out)
+					end
 				elseif t == "file" then
 					table.insert(out, child)
 				end
@@ -54,6 +76,10 @@ return {
 		vim.api.nvim_create_autocmd("User", {
 			pattern = "MiniFilesBufferCreate",
 			callback = function(args)
+				vim.keymap.set("n", "<CR>", function()
+					mf.go_in({ close_on_file = true })
+				end, { buffer = args.data.buf_id, desc = "Open and close explorer" })
+
 				vim.keymap.set("n", "<C-q>", function()
 					local entry = mf.get_fs_entry()
 					if not entry then
